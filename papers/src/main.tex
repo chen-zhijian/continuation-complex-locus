@@ -1,0 +1,373 @@
+% 12 December 2026.
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{tikz-cd}
+\usepackage{microtype}
+\usepackage{enumitem,etoolbox}
+\usepackage{booktabs,tabularx,placeins,needspace}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black,pagebackref=true]{hyperref}
+% Bibliography back-references: ↑ 3, 7, 12
+\renewcommand*{\backref}[1]{}
+
+\renewcommand*{\backrefalt}[4]{%
+  \ifnum#1>0\relax
+    \ensuremath{\uparrow}\,#2%
+  \fi
+}
+
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{, }
+\renewcommand*{\backreflastsep}{, }
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\ddc}{dd^c}
+\newcommand{\psh}{\mathrm{psh}}
+\newcommand{\Levi}{\mathcal L}
+\newcommand{\barp}{\bar\partial}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}{\operatorname{pr}}
+\newcommand{\Uone}{\mathrm U(1)}
+
+\title[Continuation at the complex locus]{Analytic continuation at the complex locus of a real-analytic hypersurface}
+\author[Zhijian Chen]{Zhijian Chen\textsuperscript{1}}
+\address{\textsuperscript{1}Institute of Mathematics, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing 100190, China}
+\email{chenzhijian@amss.ac.cn}
+\date{\today}
+\subjclass[2020]{Primary 32V25; Secondary 32V40, 32H02}
+\keywords{Analytic continuation, nonminimal hypersurfaces, strictly pseudoconvex boundaries, cluster sets}
+
+\setcounter{tocdepth}{1}
+% Retain normal section spacing after the contents, without amsart's extra skip.
+\makeatletter
+\patchcmd{\@starttoc}{\addvspace{32\p@\@plus14\p@}}{}{}%
+  {\PackageError{continuation-complex-locus}{Cannot adjust contents spacing}{}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+We construct local biholomorphisms from a strictly pseudoconvex piece
+of a real-analytic hypersurface to a compact simply connected strictly
+pseudoconvex boundary. Along every path approaching the complex locus
+of the source, the cluster set is a circle. The target may be nowhere
+spherical. By varying the angular speeds we obtain cluster sets which
+are real tori of any dimension up to the ambient complex dimension.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+Let $M\subset\C^n$, $n\ge2$, be a real-analytic hypersurface and let
+$p\in M$ be strictly pseudoconvex. Suppose that a holomorphic germ at
+$p$ maps $M$ into the strictly pseudoconvex real-analytic boundary
+of a domain $\Omega$. If the boundary is nonspherical or simply
+connected, can the germ be continued along every path in $M$?
+Forn\ae ss and Sibony \cite[Question~3.18]{FS} attribute this question to
+Pinchuk. The source is required to be strictly pseudoconvex at the
+initial point. A path may pass through points of infinite type.
+
+Pinchuk's continuation theorems \cite{Pinchuk,Pinchuk78} concern the
+role of strict pseudoconvexity in local equivalence problems.
+Shafikov \cite{Shafikov} and Hill and Shafikov \cite{HS} developed
+continuation results using Segre varieties and holomorphic
+correspondences. In particular, for a Levi nondegenerate real-analytic
+source, a local biholomorphism to the sphere continues along every
+path in the source. The situation changes when the source contains
+a complex hypersurface $X$. We call such a source nonminimal along $X$.
+
+Kossovskiy and Shafikov \cite[Example~1.1]{KS} explain the obstruction
+using a hypersurface which they trace to Beloshapka and Loboda. On
+one side of the complex locus of
+\[
+   \operatorname{Im}w=(\operatorname{Re}w)\tan |z|^2
+\]
+the map $(z,w)\mapsto(z,\log w)$ has image in the hyperquadric
+$\operatorname{Im}W=|Z|^2$. The logarithm has no holomorphic continuation
+through $w=0$. Their continuation theorem studies paths in the
+complement of the complex locus. In particular the obstruction at
+that locus is already known. In this paper we construct examples in
+which the target is compact and the obstruction can be seen entirely
+inside its boundary as an oscillation. The target can be nonspherical
+at every point.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$ and $\epsilon\ge0$. Set
+\[
+ \Omega_\epsilon=
+ \bigl\{Z\in\C^n:\|Z\|^2+\epsilon|Z_1|^4<1\bigr\}.
+\]
+There is a closed real-analytic hypersurface $M\subset\C^{n-1}\times\C$,
+diffeomorphic to $\R^{2n-1}$, which contains
+$X=\{w=0\}$ and is strictly pseudoconvex off $X$. On either component
+$M_\pm$ of $M\setminus X$ there is a single-valued family of germs of
+local biholomorphisms taking $M_\pm$ into $\partial\Omega_\epsilon$.
+Each germ continues along every path in its component. Along every
+path in that component ending at $X$, its values have a full circle
+of cluster points at the endpoint.
+
+The boundary $\partial\Omega_\epsilon$ is simply connected. For
+$\epsilon>0$ it is nowhere locally biholomorphically equivalent to the
+unit sphere.
+\end{theorem}
+
+In particular a compact simply connected nonspherical target does not
+ensure continuation in the formulation of \cite{FS}. The two components
+in the theorem are treated separately. No identification of the germs
+on opposite sides of $X$ is assumed. In Section~\ref{sec:torus} we
+obtain cluster sets of any dimension from $1$ to $n$, including a full
+real $n$-torus at a single endpoint.
+
+\section{A circular target and a complex hypersurface}
+
+Call a bounded domain $\Omega\subset\C^n$ circular if it is invariant
+under $Z\mapsto e^{i\theta}Z$. Suppose that $0\in\Omega$, the boundary
+is real analytic and strictly pseudoconvex, and every ray from zero
+meets the boundary once, transversely. For $z\in\C^{n-1}$ let $h(z)$
+be the unique real number for which
+\begin{equation}\label{eq:h}
+           e^{-h(z)}(z,1)\in\partial\Omega .
+\end{equation}
+Transversality and the real-analytic implicit function theorem give a
+real-analytic function on the whole of $\C^{n-1}$. Define
+\[
+ M=\{(z,w):\operatorname{Im}(e^{-ih(z)}w)=0\},
+ \qquad M_\pm=\{(z,t e^{ih(z)}):\ \pm t>0\}.
+\]
+The map $(z,t)\mapsto (z,t e^{ih(z)})$ from
+$\C^{n-1}\times\R$ has inverse $(z,w)\mapsto
+(z,\operatorname{Re}(e^{-ih(z)}w))$ on $M$. Thus $M$ is a closed
+real-analytic hypersurface and $M\setminus X=M_+\cup M_-$.
+
+\begin{proposition}\label{prop:circ}
+The conclusions about $M$ and the germs in Theorem~\ref{thm:main}
+hold for every circular domain satisfying the above assumptions.
+On $M_+$ the cluster set at $(z_0,0)$ along any path to this point is
+\begin{equation}\label{eq:circle}
+ \bigl\{e^{i\theta} e^{-h(z_0)}(z_0,1):\theta\in\R\bigr\}.
+\end{equation}
+The same conclusion holds on $M_-$.
+\end{proposition}
+
+\begin{proof}
+Along $M_+$ choose the value $\log t+ih(z)$ of $\log w$ and put
+\begin{equation}\label{eq:map}
+                 F(z,w)=e^{i\log w}(z,1).
+\end{equation}
+The chosen values specify holomorphic branches in a neighborhood of
+each point. They agree as germs along the component, since a continuous
+choice of logarithm determines a unique local branch. Alternatively
+one may use the open set where $e^{-ih(z)}w$ avoids the nonpositive
+real axis. On it the continuous function
+$\operatorname{Log}(e^{-ih(z)}w)+ih(z)$ is holomorphic, since it is
+locally a branch of $\log w$. The complex Jacobian determinant of
+$F$ is $i e^{ni\log w}/w$. On $M_+$,
+\[
+              F(z,t e^{ih(z)})=e^{i\log t} e^{-h(z)}(z,1).
+\]
+This lies in the boundary by circularity and \eqref{eq:h}. By the
+inverse function theorem, $M_+$ is locally the inverse image of that
+boundary. It is therefore strictly pseudoconvex. For $M_-$ replace
+$w$ by $-w$ throughout.
+
+Now let $(z(\tau),t(\tau)e^{ih(z(\tau))})$ tend to $(z_0,0)$ along
+a continuous path in $M_+$. Then $\log t(\tau)\to-\infty$, so its
+values on every sufficiently late tail include a whole negative
+half-line. For each $\theta$ one can choose a sequence approaching
+the endpoint on which $\log t(\tau)=\theta-2\pi j$ for integers
+$j\to\infty$. Compactness of the unit circle gives the converse
+inclusion in \eqref{eq:circle}. Continuation along the path must agree
+with these germs up to the endpoint by uniqueness. Even a continuous
+value at the endpoint is impossible.
+\end{proof}
+
+\begin{remark}
+There are two distinct effects of the logarithm in \eqref{eq:map}.
+Continuation about $w=0$ in the ambient punctured space multiplies
+$F$ by $e^{-2\pi}$. Along the real hypersurface there is a single
+branch on $M_+$, and it already fails to extend. Moreover a finite
+holomorphic correspondence near an endpoint cannot contain the
+graph of this branch along the approaching path. Its closed graph
+would have to contain the circle \eqref{eq:circle} in one finite fiber.
+\end{remark}
+
+\section{Compact nonspherical boundaries}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The defining function
+$\rho(Z)=\|Z\|^2+\epsilon|Z_1|^4-1$ has positive definite Levi
+form. Its derivative along each ray is positive away from the origin.
+The domain is bounded and circular. Radial projection identifies
+$\partial\Omega_\epsilon$ with $S^{2n-1}$, which is simply connected
+for $n\ge2$. Proposition~\ref{prop:circ} applies. For $\epsilon=0$
+the function in \eqref{eq:h} is
+\[
+                   h(z)=\tfrac12\log(1+\|z\|^2).
+\]
+In particular, on the normal segment $(0,t)$, $0<t\le1$, the last
+component of $F$ is $e^{i\log t}$. Its values at $e^{-2\pi j}$ and
+$e^{-(2j+1)\pi}$ are $1$ and $-1$, respectively.
+
+Suppose $\epsilon>0$ and some boundary germ is spherical. By the
+uniformization theorem of Nemirovskii and Shafikov
+\cite[Theorem~A]{NS}, strictly pseudoconvex Stein domains with
+real-analytic, locally equivalent boundaries have biholomorphic universal
+covers. Here both domains, $\Omega_\epsilon$ and the unit ball, are
+convex and hence Stein and simply connected. It follows that they
+are biholomorphic.
+
+We recall the short linearity argument for this situation. Compose
+a biholomorphism $G:\Omega_\epsilon\to\mathbb B^n$ with a ball
+automorphism to arrange $G(0)=0$. Any automorphism of a bounded
+domain fixing zero with identity differential is the identity. Indeed
+if its first nonlinear term is homogeneous of degree $m$ and equals
+$P_m$, the term of degree $m$ of its $j$-th iterate is $jP_m$,
+contrary to Cauchy's estimates on a fixed polydisc about zero.
+Writing $R_\theta Z=e^{i\theta}Z$, the automorphism
+$G^{-1}R_{-\theta}G R_\theta$ has identity differential at zero.
+Thus $G$ commutes with the rotations. Its Taylor series has only
+linear terms.
+
+Consequently $\Omega_\epsilon$ would be the unit ball of a Hermitian
+form. Invariance under separate coordinate rotations makes the form
+diagonal. The radii on the last $n-1$ axes are one, so on the first
+two coordinates the boundary would satisfy
+$|Z_2|^2=1-c|Z_1|^2$ for some $c>0$. The actual equation there is
+$|Z_2|^2=1-|Z_1|^2-\epsilon|Z_1|^4$, a contradiction.
+\end{proof}
+
+\section{Cluster sets of higher dimension}\label{sec:torus}
+
+The separate rotations in the preceding proof permit independent
+angular speeds. We give the resulting cluster sets explicitly.
+Write $\mathbb T=\{\lambda\in\C:|\lambda|=1\}$.
+
+\begin{theorem}\label{thm:torus}
+Fix $n\ge2$, $\epsilon\ge0$ and positive real numbers
+$\alpha_1,\ldots,\alpha_n$ linearly independent over $\mathbb Q$.
+There are a real-analytic hypersurface $M$ as in
+Theorem~\ref{thm:main} and a holomorphic local biholomorphism along
+$M_+$ taking it to $\partial\Omega_\epsilon$ with the following
+property. For each $(z_0,0)\in X$ its cluster set along every path
+in $M_+$ ending there is
+\[
+  \{(\lambda_1 b_1,\ldots,\lambda_n b_n):
+                 (\lambda_1,\ldots,\lambda_n)\in\mathbb T^n\},
+\]
+where the $b_j$ are nonnegative, $b_n>0$ and $b_j=0$ for $j<n$
+exactly when $(z_0)_j=0$. In particular a real $n$-torus occurs at
+every point with all $(z_0)_j$ nonzero.
+\end{theorem}
+
+\begin{proof}
+Put $v=(z,1)$. There is a unique real-analytic function $h$ of $z$
+satisfying
+\[
+   \sum_{j=1}^n e^{-2\alpha_j h}|v_j|^2+
+          \epsilon e^{-4\alpha_1 h}|v_1|^4=1 .
+\]
+Indeed the left hand side is strictly decreasing in $h$ with
+nonvanishing derivative, and ranges from infinity to zero.
+Use this $h$ to define $M$ and the logarithm on $M_+$ as in
+Section~2. Set
+\[
+ F_j(z,w)=e^{i\alpha_j\log w}v_j,\qquad 1\le j\le n .
+\]
+Its Jacobian determinant is
+$(i\alpha_n/w)\exp(i\sum_j\alpha_j\log w)$. On $M_+$ one has
+\[
+ F_j(z,t e^{ih(z)})=e^{i\alpha_j\log t}e^{-\alpha_j h(z)}v_j.
+\]
+The defining equation of $h$ now gives $F(M_+)\subset
+\partial\Omega_\epsilon$. The component $M_-$ is treated by replacing
+$w$ by $-w$. Hence both components are strictly pseudoconvex.
+
+As $z\to z_0$, the moduli tend to
+$b_j=e^{-\alpha_j h(z_0)}|(z_0,1)_j|$. To see that all phases occur,
+the orbit $s\mapsto (e^{i\alpha_1s},\ldots,e^{i\alpha_ns})$ is dense
+on every half-line $s\le s_0$. Indeed the average on $[s_0-L,s_0]$
+of any nonconstant character of this orbit tends to zero as
+$L\to\infty$, since for $m\in\mathbb Z^n\setminus\{0\}$ the
+frequency $\sum m_j\alpha_j$ is nonzero. Uniform approximation by
+trigonometric polynomials shows that the orbit averages of continuous
+functions converge to their normalized Haar integrals. Applying this
+to a nonnegative function supported in an arbitrary open set and
+positive somewhere proves the assertion. Finally $\log t$ takes all
+sufficiently negative values on every tail of the path, as in
+Proposition~\ref{prop:circ}. The fixed phases of the nonzero coordinates
+of $(z_0,1)$ have no effect on the resulting torus.
+\end{proof}
+
+\begin{remark}
+The paths used here meet a complex hypersurface of the source at
+their endpoint. The calculation therefore concerns precisely the
+absence of a finite-type or minimality assumption at that point.
+It gives no obstruction along paths confined to the strictly
+pseudoconvex part.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{FS}
+J.~E. Forn\ae ss and N.~Sibony.
+\newblock Some open problems in higher dimensional complex analysis and complex dynamics.
+\newblock {\em Publ. Mat.}, 45(2):529--547, 2001.
+\newblock \href{https://doi.org/10.5565/PUBLMAT_45201_11}{doi:\nolinkurl{10.5565/PUBLMAT_45201_11}}.
+
+\bibitem{HS}
+C.~D. Hill and R.~Shafikov.
+\newblock Holomorphic correspondences between CR manifolds.
+\newblock {\em Indiana Univ. Math. J.}, 54(2):417--441, 2005.
+\newblock \href{https://doi.org/10.1512/iumj.2005.54.2504}{doi:\nolinkurl{10.1512/iumj.2005.54.2504}}.
+
+\bibitem{KS}
+I.~Kossovskiy and R.~Shafikov.
+\newblock Analytic continuation of holomorphic mappings from nonminimal hypersurfaces.
+\newblock {\em Indiana Univ. Math. J.}, 62(6):1891--1916, 2013.
+\newblock \href{https://doi.org/10.1512/iumj.2013.62.5184}{doi:\nolinkurl{10.1512/iumj.2013.62.5184}}.
+
+\bibitem{NS}
+S.~Yu. Nemirovskii and R.~G. Shafikov.
+\newblock Uniformization of strictly pseudoconvex domains. I.
+\newblock {\em Izv. Math.}, 69(6):1189--1202, 2005.
+\newblock \href{https://doi.org/10.1070/IM2005v069n06ABEH002295}{doi:\nolinkurl{10.1070/IM2005v069n06ABEH002295}}.
+
+\bibitem{Pinchuk}
+S.~I. Pinchuk.
+\newblock On the analytic continuation of holomorphic mappings.
+\newblock {\em Math. USSR-Sb.}, 27(3):375--392, 1975.
+\newblock \href{https://doi.org/10.1070/SM1975v027n03ABEH002520}{doi:\nolinkurl{10.1070/SM1975v027n03ABEH002520}}.
+
+\bibitem{Pinchuk78}
+S.~I. Pinchuk.
+\newblock On holomorphic mappings of real analytic hypersurfaces.
+\newblock {\em Math. USSR-Sb.}, 34(4):503--519, 1978.
+\newblock \href{https://doi.org/10.1070/SM1978v034n04ABEH001224}{doi:\nolinkurl{10.1070/SM1978v034n04ABEH001224}}.
+
+\bibitem{Shafikov}
+R.~Shafikov.
+\newblock Analytic continuation of germs of holomorphic mappings between real hypersurfaces in $\C^n$.
+\newblock {\em Michigan Math. J.}, 47(1):133--149, 2000.
+\newblock \href{https://doi.org/10.1307/mmj/1030374673}{doi:\nolinkurl{10.1307/mmj/1030374673}}.
+
+\end{thebibliography}
+\end{document}
